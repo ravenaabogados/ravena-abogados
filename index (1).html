@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rávena Abogados | Defensa de tus derechos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0a1648;
+      --cream: #f1e6da;
+      --gold:  #b49527;
+      --gold-light: #d4b84a;
+      --text:  #0a1648;
+      --gray:  #5a5a6e;
+      --border: rgba(10,22,72,0.15);
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-logo-sub {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .nav-monogram {
+      width: 42px;
+      height: 42px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links .nav-cta {
+      background: var(--navy);
+      color: #fff !important;
+      padding: 0.55rem 1.4rem;
+      letter-spacing: 0.08em;
+      transition: background 0.2s;
+    }
+    .nav-links .nav-cta:hover { background: var(--gold); }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 70px 5vw 0;
+      gap: 4vw;
+    }
+    .hero-left { padding: 6vh 0; }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .hero-slogan {
+      font-family: var(--serif);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      padding-left: 1rem;
+      border-left: 2px solid var(--gold);
+    }
+    .hero-desc {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--gray);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--navy);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--gold); border-color: var(--gold); }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6vh 0;
+    }
+    .hero-logo-wrap {
+      width: clamp(220px, 28vw, 380px);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+    .hero-logo-wrap img { width: 100%; height: auto; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── AREAS ── */
+    #areas {
+      background: var(--navy);
+      padding: 5vh 5vw;
+    }
+    .areas-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .area-item {
+      background: var(--navy);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .area-item:hover { background: rgba(180,149,39,0.12); }
+    .area-icon {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 1.2rem;
+    }
+    .area-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* ── NOSOTROS ── */
+    #nosotros {
+      padding: 10vh 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: center;
+    }
+    .section-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .section-text {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-right { }
+    .pillar {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    .pillar:first-child { border-top: 1px solid var(--border); }
+    .pillar-bar {
+      width: 3px;
+      min-height: 48px;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .pillar-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .pillar-desc {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 5vw;
+      opacity: 0.5;
+    }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      padding: 10vh 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 8vw;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item-label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .contact-item-value {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    .contact-item-value a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-item-value a:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* WHATSAPP BTN */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.6rem;
+      margin-top: 2rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-1px); }
+    .whatsapp-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* FORM */
+    .contact-form { display: flex; flex-direction: column; gap: 1.6rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(10,22,72,0.35); font-style: italic; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select { appearance: none; cursor: pointer; background-color: transparent; color: var(--navy); }
+    .form-submit {
+      align-self: flex-start;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.4rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--gold); transform: translateY(-1px); }
+    #form-msg {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: none;
+      margin-top: 0.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 4vh 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-gold {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #inicio { grid-template-columns: 1fr; padding-top: 80px; }
+      .hero-right { display: none; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      #nosotros { grid-template-columns: 1fr; gap: 4rem; }
+      #contacto { grid-template-columns: 1fr; gap: 4rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-logo-wrap { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" class="nav-logo">
+      <!-- Monograma SVG basado en el logo Rv -->
+      <svg class="nav-monogram" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="2" y="32" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="28" fill="#0a1648">R</text>
+        <text x="20" y="32" font-family="Source Serif 4, Georgia, serif" font-weight="400" font-size="22" fill="#b49527">v</text>
+      </svg>
+      <div>
+        <span class="nav-logo-text">Rávena</span>
+        <span class="nav-logo-sub">Abogados</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#areas">Áreas</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto" class="nav-cta">Consulta gratuita</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Lima, Perú — Est. 2026</p>
+      <h1 class="hero-headline">
+        Defensa legal<br>de tus derechos<br>frente a quienes<br>deben protegerte.
+      </h1>
+      <p class="hero-slogan">
+        "El primer paso es saber si tu caso tiene base legal."
+      </p>
+      <p class="hero-desc">
+        Acompañamos a personas en la defensa de sus derechos frente a clínicas, aseguradoras y EPS.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Consultar mi caso</a>
+        <a href="#areas" class="btn-secondary">Ver áreas de práctica</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Rávena Abogados">
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS -->
+  <section id="areas">
+    <p class="areas-label">Áreas de práctica</p>
+    <div class="areas-grid">
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Salud</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Datos</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Consumidor</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Indemnización</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Laboral</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Sunafil</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Empresas</span>
+      </div>
+      <div class="area-item reveal">
+        <div class="area-icon"></div>
+        <span class="area-name">Penal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="reveal">
+      <p class="section-eyebrow">Quiénes somos</p>
+      <h2 class="section-title">Tu caso importa.<br>Tu derecho también.</h2>
+      <p class="section-text">
+        Somos Rávena Abogados, un estudio legal especializado en la defensa de personas frente a instituciones de salud, aseguradoras y EPS que no cumplen sus obligaciones.
+      </p>
+      <p class="section-text">
+        Creemos que el acceso a la justicia comienza con información clara. Por eso, nuestra primera consulta está orientada a darte una respuesta honesta sobre si tu caso tiene base legal — sin compromiso.
+      </p>
+    </div>
+    <div class="about-right reveal">
+      <div class="pillar">
+        <div class="pillar-bar"></div>
+        <div>
+          <span class="pillar-title">Claridad desde el inicio</span>
+          <span class="pillar-desc">Te explicamos con honestidad si tu caso tiene viabilidad legal antes de tomar cualquier decisión.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bar"></div>
+        <div>
+          <span class="pillar-title">Especialización real</span>
+          <span class="pillar-desc">Nos concentramos en áreas donde podemos marcar la diferencia: salud, consumidor, laboral y más.</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bar"></div>
+        <div>
+          <span class="pillar-title">Acompañamiento cercano</span>
+          <span class="pillar-desc">Estamos contigo en cada etapa del proceso, con comunicación directa y sin intermediarios.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contact-info reveal">
+      <p class="section-eyebrow">Contáctenos</p>
+      <h2 class="section-title">¿Tu caso tiene<br>base legal?<br>Averígualo hoy.</h2>
+      <div class="contact-details">
+        <div>
+          <span class="contact-item-label">Dirección</span>
+          <p class="contact-item-value">Calle Monte Rosa 270, Piso 5 — Of. 503<br>Santiago de Surco, Lima, Perú</p>
+        </div>
+        <div>
+          <span class="contact-item-label">WhatsApp</span>
+          <p class="contact-item-value">
+            <a href="https://wa.me/51998356440" target="_blank">+51 998 356 440</a>
+          </p>
+        </div>
+        <div>
+          <span class="contact-item-label">Correo electrónico</span>
+          <p class="contact-item-value">
+            <a href="mailto:consultas@ravenaabogados.com.pe">consultas@ravenaabogados.com.pe</a>
+          </p>
+        </div>
+      </div>
+      <a href="https://wa.me/51998356440" target="_blank" class="whatsapp-btn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Su nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+51 000 000 000">
+      </div>
+      <div class="form-group">
+        <label for="area">Área legal</label>
+        <select id="area" name="area">
+          <option value="" disabled selected>Seleccione un área</option>
+          <option>Salud</option>
+          <option>Datos personales</option>
+          <option>Protección al consumidor</option>
+          <option>Indemnización</option>
+          <option>Laboral</option>
+          <option>Sunafil</option>
+          <option>Empresas</option>
+          <option>Penal</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mensaje">Cuéntenos su caso</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Describa brevemente su situación..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar consulta</button>
+      <p id="form-msg"></p>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <p class="footer-brand">Rávena Abogados</p>
+      <p class="footer-gold" style="margin-top:0.3rem;">consultas@ravenaabogados.com.pe</p>
+    </div>
+    <p>© 2026 Rávena Abogados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const msg = document.getElementById('form-msg');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Consulta enviada';
+        msg.textContent = 'Gracias por escribirnos. Le responderemos a la brevedad.';
+        msg.style.display = 'block';
+        e.target.reset();
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
